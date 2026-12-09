@@ -35,7 +35,7 @@ For the command-line scanner without Qt, configure with
 `-DDISKGUARD_BUILD_QT=OFF`.
 
 ## Demo Graphic (Ongoing)
-<video controls src="public/video.mp4" title="Title"></video>
+![alt text](<public/2026-12-09 17-57-48.gif>)
 
 ## Features
 
