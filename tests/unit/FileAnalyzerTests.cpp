@@ -17,6 +17,21 @@ TEST(FileAnalyzerTests, NormalFileHasReason)
     EXPECT_FALSE(record.assessmentReasons.empty());
 }
 
+TEST(FileAnalyzerTests, UnrecognizedExtensionIsMarkedUnknown)
+{
+    DiskGuard::FileRecord record;
+    record.path = "C:\\Documents\\unknown.customtype";
+    record.extension = ".customtype";
+    record.sizeBytes = 1024;
+
+    DiskGuard::FileAnalyzer analyzer;
+    analyzer.analyze(record);
+
+    EXPECT_EQ(record.fileType, "Other");
+    EXPECT_EQ(record.assessment, DiskGuard::AssessmentCategory::Unknown);
+    ASSERT_EQ(record.assessmentReasons.size(), 1);
+}
+
 TEST(FileAnalyzerTests, ExecutableInTemporaryDirectoryIsSuspicious)
 {
     DiskGuard::FileRecord record;

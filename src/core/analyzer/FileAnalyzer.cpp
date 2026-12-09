@@ -7,6 +7,7 @@ namespace DiskGuard {
 
 namespace {
 
+// Receives text and returns a lowercase copy for case-insensitive comparisons.
 std::string lowercase(std::string value)
 {
     std::transform(value.begin(), value.end(), value.begin(),
@@ -16,6 +17,7 @@ std::string lowercase(std::string value)
     return value;
 }
 
+// Receives an extension and returns true when it belongs to the executable-like rule set.
 bool isExecutableExtension(const std::string& extension)
 {
     const std::string value = lowercase(extension);
@@ -25,6 +27,7 @@ bool isExecutableExtension(const std::string& extension)
 
 } // namespace
 
+// Receives a mutable file record and updates its type, assessment, and human-readable reasons.
 void FileAnalyzer::analyze(FileRecord& record) const
 {
     record.assessment = AssessmentCategory::Normal;
@@ -37,6 +40,10 @@ void FileAnalyzer::analyze(FileRecord& record) const
     if (extension.empty()) {
         record.assessment = AssessmentCategory::Unknown;
         record.assessmentReasons.emplace_back("The file has no extension.");
+    } else if (record.fileType == "Other") {
+        record.assessment = AssessmentCategory::Unknown;
+        record.assessmentReasons.emplace_back(
+            "The file extension is not recognized by the configured type rules.");
     }
 
     const bool temporaryLocation =
@@ -74,6 +81,7 @@ void FileAnalyzer::analyze(FileRecord& record) const
     }
 }
 
+// Receives a file path and returns a broad configured type name derived from its extension.
 std::string FileAnalyzer::detectType(const std::filesystem::path& path)
 {
     const std::string extension = lowercase(path.extension().string());

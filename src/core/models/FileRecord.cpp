@@ -2,6 +2,7 @@
 
 namespace DiskGuard {
 
+// Receives an assessment enum and returns the user-facing category name.
 const char* AssessmentCategoryName(AssessmentCategory category) noexcept
 {
     switch (category) {

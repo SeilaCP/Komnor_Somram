@@ -1,6 +1,10 @@
-/build/
+/build*/
+/dist/
 /output/
+/aqtinstall.log
 *.user
+*.user.*
 *.autosave
 .vs/
 CMakeSettings.json
+/CMakeUserPresets.json

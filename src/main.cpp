@@ -9,6 +9,7 @@
 #include <filesystem>
 #include <iostream>
 
+// Receives process arguments and starts the Qt GUI or a minimal command-line scan.
 int main(int argumentCount, char* argumentValues[])
 {
 #ifdef DISKGUARD_QT_AVAILABLE

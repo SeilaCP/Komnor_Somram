@@ -8,6 +8,7 @@ namespace DiskGuard {
 
 class FileAnalyzer {
 public:
+    // Receives a mutable record and updates its type, assessment, and reasons.
     void analyze(FileRecord& record) const;
 
 private:

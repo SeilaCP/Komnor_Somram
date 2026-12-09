@@ -24,6 +24,7 @@ struct FileRecord {
     std::vector<std::string> assessmentReasons;
 };
 
+// Receives an assessment category and returns its display-name text.
 const char* AssessmentCategoryName(AssessmentCategory category) noexcept;
 
 } // namespace DiskGuard
