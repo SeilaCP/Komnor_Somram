@@ -1,6 +1,6 @@
-# DiskGuard
+# Komnor_Somram
 
-DiskGuard is a Windows C++20 application for scanning regular files and identifying
+Komnor_Somram is a Windows C++20 application for scanning regular files and identifying
 large files for manual investigation. It does not execute, modify, quarantine, or
 delete scanned files.
 
@@ -34,6 +34,8 @@ E:\Qt\6.10.3\mingw_64\bin\windeployqt.exe build-qt\DiskGuard.exe
 For the command-line scanner without Qt, configure with
 `-DDISKGUARD_BUILD_QT=OFF`.
 
+## Demo Graphic (Ongoing)
+
 ## Features
 
 - Recursive regular-file scanning
@@ -46,3 +48,4 @@ For the command-line scanner without Qt, configure with
 - Background scanning with progress and cancellation
 - Dashboard, file details, filtering, and disk usage visualizations
 - CSV and JSON export
+
